@@ -821,3 +821,6 @@ a:hover { color: var(--vermilion); }
 .pastgrid__none img { width: 55%; height: 55%; object-fit: contain; margin: 0; }
 .pastgrid h3 { font-size: 1rem; margin: 0 0 0.1rem; letter-spacing: 0; }
 .pastgrid time { font-size: 0.8125rem; color: var(--stone); }
+
+/* Partner logo at half size. Overrides the earlier .foot__partner img rule. */
+.foot__partner img { width: min(11rem, 45%); }

@@ -85,13 +85,20 @@ async function clubEventsUncached(): Promise<{ upcoming: Ev[]; past: Ev[] }> {
     };
 
     const iN = find("event", "name"), iD = find("date"), iE = find("finish", "end"),
-          iL = find("location"), iX = find("note"), iP = find("photo", "image");
+          iL = find("location"), iX = find("note"), iP = find("photo", "image"),
+          iOk = find("publish", "confirm", "approved", "live", "show");
     const jN = jaFor(iN, "event", "name"), jL = jaFor(iL, "location"), jX = jaFor(iX, "note");
 
     const cell = (r: string[], i: number) => (i >= 0 ? (r[i] ?? "").trim() : "");
 
     const t = todayTokyo(), up: Ev[] = [], past: Ev[] = [];
     for (const r of rows.slice(1)) {
+      // Only list events the committee has ticked. If the sheet has no
+      // Confirmed column at all, everything shows, as before.
+      if (iOk >= 0) {
+        const v = (r[iOk] ?? "").trim().toLowerCase();
+        if (!["true", "yes", "y", "1", "✓", "x"].includes(v)) continue;
+      }
       const start = parseDate(r[iD] ?? "");
       const name = (r[iN] ?? "").trim();
       if (!start || !name) continue;
