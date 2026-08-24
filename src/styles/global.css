@@ -830,3 +830,40 @@ a:hover { color: var(--vermilion); }
   .foot__partner img { width: 8rem; }
   .foot__partner { margin-top: 2rem; padding-top: 1.5rem; }
 }
+
+/* Feature photos break out past the text, but not to the full container.
+   56rem against a 42rem measure: clearly a break, not a takeover. */
+.prose .photo--wide { width: min(56rem, calc(100vw - 2 * var(--gutter))); }
+.prose .photo--wide img { aspect-ratio: 3 / 2; }
+
+/* Feature photos sized to fit a windowed browser: narrower, and never taller
+   than half the viewport, so the picture and the text are visible together. */
+.prose .photo--wide { width: min(44rem, calc(100vw - 2 * var(--gutter))); }
+.prose .photo--wide img {
+  aspect-ratio: 3 / 2;
+  max-height: 50vh;
+  object-fit: cover;
+}
+
+/* Show feature photos whole. Cropping to a fixed shape cut the tops off
+   backdrops and banners, which are often the point of the picture. */
+.prose .photo--wide { width: auto; max-width: min(44rem, calc(100vw - 2 * var(--gutter))); }
+.prose .photo--wide img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  width: auto;
+  max-width: 100%;
+  max-height: 60vh;
+  margin-inline: auto;
+}
+
+/* Feature photos: wide, whole, no height cap. Nothing gets cropped and
+   nothing is shrunk to fit the window — scrolling is fine. */
+.prose .photo--wide { width: min(60rem, calc(100vw - 2 * var(--gutter))); }
+.prose .photo--wide img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
