@@ -824,3 +824,9 @@ a:hover { color: var(--vermilion); }
 
 /* Partner logo at half size. Overrides the earlier .foot__partner img rule. */
 .foot__partner img { width: min(11rem, 45%); }
+
+/* Partner logo, smaller again on phones. */
+@media (max-width: 40rem) {
+  .foot__partner img { width: 8rem; }
+  .foot__partner { margin-top: 2rem; padding-top: 1.5rem; }
+}
