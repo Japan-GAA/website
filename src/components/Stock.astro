@@ -2,7 +2,19 @@
 import { existsSync } from "node:fs";
 import { jerseyStock, updatedOn } from "../lib/jerseys";
 const { lang = "en" } = Astro.props;
+const ja = lang === "ja";
 const stock = await jerseyStock();
+
+const COLOURS: Record<string, string> = {
+  navy: "ネイビー", green: "グリーン", white: "ホワイト", black: "ブラック", red: "レッド",
+};
+const FITS: Record<string, string> = {
+  "regular fit": "レギュラーフィット", "player fit": "プレイヤーフィット",
+  regular: "レギュラーフィット", player: "プレイヤーフィット",
+};
+const colour = (c: string) => (ja ? (COLOURS[c.toLowerCase()] ?? c) : c);
+const fitName = (f: string) => (ja ? (FITS[f.toLowerCase()] ?? f) : f);
+const money = (v: string) => (ja ? `${v}円` : `¥${v}`);
 
 const label = (sleeve: string) => {
   const k = sleeve.toLowerCase();
@@ -10,7 +22,7 @@ const label = (sleeve: string) => {
   return k.startsWith("sleeveless") ? "Sleeveless" : "Sleeved";
 };
 const t = lang === "ja"
-  ? { none: "在庫状況はお問い合わせください。", updated: "在庫状況" }
+  ? { none: "在庫状況はお問い合わせください。", updated: "" }
   : { none: "Get in touch for current availability.", updated: "Stock as of" };
 ---
 {stock.length === 0 ? (
@@ -23,11 +35,11 @@ const t = lang === "ja"
           <img class="jersey__photo" src={`/photos/jersey-${g.slug}.webp`} alt="" loading="lazy" />
         )}
         <div class="jersey__body">
-          <h2>{g.colour} — {label(g.sleeve)}</h2>
-          <p class="jersey__price">¥{g.price}</p>
+          <h2>{colour(g.colour)} — {label(g.sleeve)}</h2>
+          <p class="jersey__price">{money(g.price)}</p>
           {g.fits.map((f) => (
             <div class="jersey__fit">
-              <span class="jersey__fitname">{f.fit}</span>
+              <span class="jersey__fitname">{fitName(f.fit)}</span>
               <ul class="stock__sizes">
                 {f.sizes.map((s) => <li><strong>{s.size}</strong> <span>×{s.count}</span></li>)}
               </ul>
@@ -36,6 +48,6 @@ const t = lang === "ja"
         </div>
       </section>
     ))}
-    <p class="muted">{t.updated} {updatedOn(lang)}.</p>
+    <p class="muted">{ja ? `${updatedOn(lang)}現在の在庫状況です。` : `${t.updated} ${updatedOn(lang)}.`}</p>
   </>
 )}

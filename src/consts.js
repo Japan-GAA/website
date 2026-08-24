@@ -20,7 +20,7 @@ export const pathFor = (key, lang) => PAGES.find((p) => p.key === key)?.[lang];
 
 // Top-level navigation. A group with more than one child becomes a dropdown.
 export const NAV = [
-  { labelEn: "Events",    labelJa: "活動",       children: ["training", "events"] },
+  { labelEn: "Events",    labelJa: "イベント",       children: ["training", "events"] },
   { labelEn: "The sport", labelJa: "競技について", children: ["sport"] },
   { labelEn: "News",      labelJa: "ニュース",   children: ["news"] },
   { labelEn: "The club",  labelJa: "クラブ",     children: ["club", "history"] },
