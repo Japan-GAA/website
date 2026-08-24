@@ -1,5 +1,6 @@
 ---
 title: "April 2020"
+titleJa: "2020年4月のニュースレター"
 date: 2020-02-28
 archived: true
 ---

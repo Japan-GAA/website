@@ -1,5 +1,6 @@
 ---
 title: "October 2020"
+titleJa: "2020年10月のニュースレター"
 date: 2020-10-14
 archived: true
 ---

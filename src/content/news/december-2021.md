@@ -1,5 +1,6 @@
 ---
 title: "December 2021"
+titleJa: "2021年12月のニュースレター"
 date: 2021-12-03
 cover: "/news/16384329-download.webp"
 archived: true

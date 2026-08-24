@@ -1,5 +1,6 @@
 ---
 title: "August 2021"
+titleJa: "2021年8月のニュースレター"
 date: 2021-08-29
 cover: "/news/16298938-tokyo-olympics-closing-ceremony-light-show.webp"
 archived: true

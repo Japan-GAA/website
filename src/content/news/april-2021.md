@@ -1,5 +1,6 @@
 ---
 title: "April 2021"
+titleJa: "2021年4月のニュースレター"
 date: 2021-04-14
 cover: "/news/16183801-3681D452-F849-470A-9CAC-B6449ECA5044.webp"
 archived: true

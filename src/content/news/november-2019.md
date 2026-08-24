@@ -1,5 +1,6 @@
 ---
 title: "November 2019"
+titleJa: "2019年11月のニュースレター"
 date: 2019-11-05
 cover: "/news/15831276-IMG_6686.webp"
 archived: true

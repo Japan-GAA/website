@@ -1,5 +1,6 @@
 ---
 title: "December 2019"
+titleJa: "2019年12月のニュースレター"
 date: 2019-11-29
 archived: true
 ---

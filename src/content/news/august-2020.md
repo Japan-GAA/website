@@ -1,5 +1,6 @@
 ---
 title: "September 2020"
+titleJa: "2020年9月のニュースレター"
 date: 2020-09-03
 cover: "/news/15991233-image.webp"
 archived: true

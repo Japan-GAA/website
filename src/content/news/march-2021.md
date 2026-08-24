@@ -1,5 +1,6 @@
 ---
 title: "March 2021"
+titleJa: "2021年3月のニュースレター"
 date: 2021-03-22
 cover: "/news/16161674-NL+1.webp"
 archived: true

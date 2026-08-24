@@ -1,5 +1,6 @@
 ---
 title: "November 2021"
+titleJa: "2021年11月のニュースレター"
 date: 2021-11-15
 cover: "/news/16366935-IMG_4500.webp"
 archived: true

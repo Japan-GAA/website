@@ -1,5 +1,6 @@
 ---
 title: "September 2021"
+titleJa: "2021年9月のニュースレター"
 date: 2021-09-30
 cover: "/news/16328328-download.webp"
 archived: true

@@ -1,5 +1,6 @@
 ---
 title: "April 2022"
+titleJa: "2022年4月のニュースレター"
 date: 2022-04-20
 cover: "/news/16504639-Committee+2022.webp"
 archived: true

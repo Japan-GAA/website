@@ -1,5 +1,6 @@
 ---
 title: "October 2021"
+titleJa: "2021年10月のニュースレター"
 date: 2021-10-15
 cover: "/news/16340212-IMG_3778.webp"
 archived: true

@@ -1,5 +1,6 @@
 ---
 title: "May 2020"
+titleJa: "2020年5月のニュースレター"
 date: 2020-04-25
 cover: "/news/15878440-Tokyo2021.webp"
 archived: true
