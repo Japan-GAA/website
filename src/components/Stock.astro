@@ -45,6 +45,9 @@ const t = lang === "ja"
               </ul>
             </div>
           ))}
+          {(ja ? g.notesJa : g.notes).length > 0 && (
+            <p class="jersey__notes">{(ja ? g.notesJa : g.notes).join(" · ")}</p>
+          )}
         </div>
       </section>
     ))}

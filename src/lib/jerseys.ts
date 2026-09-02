@@ -9,6 +9,7 @@ export type Group = {
   colour: string; sleeve: string; price: string; slug: string;
   fits: { fit: string; sizes: { size: string; count: number }[] }[];
   total: number;
+  notes: string[]; notesJa: string[];
 };
 
 const SIZE_ORDER = ["XS", "S", "M", "L", "XL", "XXL", "3XL"];
@@ -50,6 +51,10 @@ async function jerseyStockUncached(): Promise<Group[]> {
     const iC = col("color") >= 0 ? col("color") : col("colour");
     const iS = col("size"), iSl = col("sleeve"), iF = col("fit");
     const iP = col("price"), iN = col("number"), iSold = col("sold");
+    const iNote = head.findIndex((h) => h.startsWith("note"));
+    const iNoteJa = head.findIndex(
+      (h) => h.startsWith("note") && /japan|日本/.test(h)
+    );
 
     const groups = new Map<string, Group>();
     for (const r of rows.slice(1)) {
@@ -64,6 +69,7 @@ async function jerseyStockUncached(): Promise<Group[]> {
       // one section per colour + sleeve type; fit is a choice within it
       const key = [colour, sleeve].join("|");
       if (!groups.has(key)) groups.set(key, {
+        notes: [], notesJa: [],
         colour, sleeve, price, total: 0, fits: [],
         slug: `${colour}-${sleeve}`.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
       });
@@ -73,6 +79,11 @@ async function jerseyStockUncached(): Promise<Group[]> {
       let sz = f.sizes.find((x) => x.size === size);
       if (!sz) { sz = { size, count: 0 }; f.sizes.push(sz); }
       sz.count++; g.total++;
+
+      const note = iNote >= 0 && iNote !== iNoteJa ? (r[iNote] ?? "").trim() : "";
+      const noteJa = iNoteJa >= 0 ? (r[iNoteJa] ?? "").trim() : "";
+      if (note && !g.notes.includes(note)) g.notes.push(note);
+      if (noteJa && !g.notesJa.includes(noteJa)) g.notesJa.push(noteJa);
     }
 
     const out = [...groups.values()];
