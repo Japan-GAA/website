@@ -11,7 +11,7 @@ export const PAGES = [
   { key: "events",   en: "/events",          ja: "/ja/events",          labelEn: "Events",    labelJa: "イベント" },
   { key: "sport",    en: "/gaelic-football", ja: "/ja/gaelic-football", labelEn: "The sport", labelJa: "競技について" },
   { key: "news",     en: "/news",            ja: "/ja/news",            labelEn: "News",      labelJa: "ニュース" },
-  { key: "club",     en: "/committee",       ja: "/ja/committee",       labelEn: "The club",  labelJa: "クラブ" },
+  { key: "club",     en: "/team",            ja: "/ja/team",            labelEn: "Meet the team", labelJa: "メンバー紹介" },
   { key: "jerseys",  en: "/jerseys",         ja: "/ja/jerseys",         labelEn: "Jerseys",   labelJa: "ユニフォーム" },
   { key: "history",  en: "/history",         ja: "/ja/history",         labelEn: "History",   labelJa: "歴史" },
 ];

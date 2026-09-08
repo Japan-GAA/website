@@ -2,7 +2,7 @@
 /home              /             301
 /homejp            /ja/          301
 /historyjp         /ja/history   301
-/profiles          /committee    301
+/profiles          /team         301
 /eventlist         /training     301
 /eventlist/*       /training     301
 /newsletter        /news         301
@@ -10,3 +10,5 @@
 /about-us          /             301
 /news-1            /news         301
 /cover-page        /             301
+/committee         /team         301
+/ja/committee      /ja/team      301
