@@ -890,3 +890,15 @@ html[lang="ja"] p { word-break: normal; overflow-wrap: anywhere; }
 
 /* links inside the dark Join us panel */
 .panel--join a:not(.cta) { color: var(--chalk); text-decoration: underline; }
+
+/* partner logos side by side */
+.foot__partner {
+  display: flex; justify-content: center; align-items: center;
+  gap: 3rem; flex-wrap: wrap;
+}
+.foot__partner img { margin-inline: 0; width: auto; height: 5.5rem; max-width: none; }
+.foot__acb { display: block; line-height: 0; }
+@media (max-width: 40rem) {
+  .foot__partner { gap: 2rem; }
+  .foot__partner img { width: auto; height: 4rem; }
+}
