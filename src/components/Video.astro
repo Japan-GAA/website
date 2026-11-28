@@ -3,11 +3,11 @@
 // Shows a thumbnail until the visitor clicks, so the page doesn't pull ~1MB of
 // YouTube player code (and set cookies) for people who never press play.
 // Uses youtube-nocookie.com, which doesn't track visitors who don't watch.
-const { id, title = "Video", caption } = Astro.props;
+const { id, title = "Video", caption, start, end } = Astro.props;
 const thumb = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 ---
 <figure class="video">
-  <button class="video__frame" data-yt={id} aria-label={`Play: ${title}`}>
+  <button class="video__frame" data-yt={id} data-start={start} data-end={end} aria-label={`Play: ${title}`}>
     <img src={thumb} alt="" loading="lazy" width="1280" height="720" />
     <span class="video__play" aria-hidden="true">
       <svg viewBox="0 0 68 48" width="68" height="48">
@@ -24,7 +24,12 @@ const thumb = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
     btn.addEventListener("click", () => {
       const id = btn.getAttribute("data-yt");
       const f = document.createElement("iframe");
-      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      const params = new URLSearchParams({ autoplay: "1", rel: "0" });
+      const start = btn.getAttribute("data-start");
+      const end = btn.getAttribute("data-end");
+      if (start) params.set("start", start);
+      if (end) params.set("end", end);
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?${params}`;
       f.title = btn.getAttribute("aria-label") ?? "Video";
       f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture";
       f.allowFullscreen = true;

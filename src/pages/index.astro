@@ -5,6 +5,7 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Facts from "../components/Facts.astro";
 import Sessions from "../components/Sessions.astro";
+import Video from "../components/Video.astro";
 import { urlFor } from "../lib/news";
 
 const latest = (await getCollection("news"))
@@ -60,6 +61,7 @@ const fmt = (d) => d.toLocaleDateString("en-IE", { year: "numeric", month: "long
           of soccer, rugby and basketball.
         </p>
         <p><a href="/gaelic-football">How the game works →</a></p>
+        <Video id="3TIFTrn7vYs" title="Japan GAA at the Asian Gaelic Games, Bangkok 2025" caption="Japan GAA at the Asian Gaelic Games, Bangkok 2025." start={45} end={225} />
       </div>
     </div>
   </section>
